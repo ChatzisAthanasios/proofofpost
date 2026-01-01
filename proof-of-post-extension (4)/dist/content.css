@@ -1,0 +1,175 @@
+/* Proof of Post - Content Script Styles */
+
+/* Stamp button container */
+.pop-stamp-container {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
+/* Stamp button */
+.pop-stamp-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Own tweet - Stamp button (green/teal) */
+.pop-stamp-button.pop-stamp-own {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+/* Others' tweet - Witness button (purple/blue) */
+.pop-stamp-button.pop-stamp-witness {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.pop-stamp-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.pop-stamp-button.pop-stamp-own:hover {
+  box-shadow: 0 4px 12px rgba(17, 153, 142, 0.4);
+}
+
+.pop-stamp-button:active {
+  transform: scale(0.98);
+}
+
+.pop-stamp-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pop-stamp-button svg {
+  flex-shrink: 0;
+}
+
+.pop-stamp-text {
+  white-space: nowrap;
+}
+
+/* Loading state */
+.pop-stamp-loading {
+  position: relative;
+}
+
+.pop-stamp-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: pop-spin 0.8s linear infinite;
+}
+
+@keyframes pop-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Success state */
+.pop-stamp-success {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+/* Stamp & Post button for compose */
+.pop-stamp-post-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  margin-right: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.pop-stamp-post-button:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.pop-stamp-post-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Notification toast */
+.pop-notification {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: 999999;
+  animation: pop-slideUp 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.pop-notification-error {
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+}
+
+@keyframes pop-slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.pop-notification-fadeout {
+  animation: pop-fadeOut 0.3s ease forwards;
+}
+
+@keyframes pop-fadeOut {
+  to {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .pop-stamp-button {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .pop-notification {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+}

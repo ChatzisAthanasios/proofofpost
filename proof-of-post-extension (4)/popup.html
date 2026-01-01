@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proof of Post</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 400px;
+      min-height: 500px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #e8e8e8;
+    }
+    
+    /* Header */
+    .header {
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      text-align: center;
+    }
+    
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .header h1 svg {
+      width: 28px;
+      height: 28px;
+    }
+    
+    .header p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 6px;
+    }
+    
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .tab {
+      flex: 1;
+      padding: 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    
+    .tab:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .tab.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+      background: rgba(102, 126, 234, 0.1);
+    }
+    
+    /* Tab content */
+    .tab-content {
+      display: none;
+      padding: 20px;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* Form elements */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .form-group textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      color: #e8e8e8;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+    
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+    
+    .form-group input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      color: #e8e8e8;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    
+    .form-group input[type="file"]:hover {
+      border-color: #667eea;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    .btn-small {
+      width: auto;
+      padding: 8px 16px;
+      font-size: 12px;
+    }
+    
+    /* Hash display */
+    .hash-display {
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      font-family: "SF Mono", Monaco, "Cascadia Code", monospace;
+      font-size: 11px;
+      word-break: break-all;
+      color: #11998e;
+      margin-top: 10px;
+    }
+    
+    /* Stamps list */
+    .stamps-list {
+      max-height: 350px;
+      overflow-y: auto;
+    }
+    
+    .stamp-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      transition: all 0.2s;
+    }
+    
+    .stamp-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    
+    .stamp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    
+    .stamp-platform {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(102, 126, 234, 0.2);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #667eea;
+    }
+    
+    .stamp-status {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    
+    .stamp-status.pending {
+      background: rgba(255, 193, 7, 0.2);
+      color: #ffc107;
+    }
+    
+    .stamp-status.confirmed {
+      background: rgba(17, 153, 142, 0.2);
+      color: #11998e;
+    }
+    
+    .stamp-content {
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .stamp-meta {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .stamp-hash {
+      font-family: "SF Mono", Monaco, monospace;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 8px;
+      word-break: break-all;
+    }
+    
+    .stamp-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    
+    .stamp-actions button {
+      flex: 1;
+      padding: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 6px;
+      color: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .stamp-actions button:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .stamp-actions button.delete {
+      color: #f44336;
+    }
+    
+    .stamp-actions button.delete:hover {
+      background: rgba(244, 67, 54, 0.2);
+    }
+    
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .empty-state svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      opacity: 0.3;
+    }
+    
+    .empty-state h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .empty-state p {
+      font-size: 13px;
+    }
+    
+    /* Verify section */
+    .verify-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    
+    .verify-result.valid {
+      background: rgba(17, 153, 142, 0.15);
+      border: 1px solid rgba(17, 153, 142, 0.3);
+    }
+    
+    .verify-result.invalid {
+      background: rgba(244, 67, 54, 0.15);
+      border: 1px solid rgba(244, 67, 54, 0.3);
+    }
+    
+    .verify-result h4 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    
+    .verify-result.valid h4 {
+      color: #11998e;
+    }
+    
+    .verify-result.invalid h4 {
+      color: #f44336;
+    }
+    
+    .verify-result p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    /* Info section */
+    .info-section {
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    
+    .info-section h4 {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 8px;
+    }
+    
+    .info-section p {
+      font-size: 12px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    .info-section ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+    
+    .info-section li {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 6px;
+    }
+    
+    /* Loading spinner */
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    /* Footer */
+    .footer {
+      padding: 12px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+    
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1>
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+      </svg>
+      Proof of Post
+    </h1>
+    <p>Blockchain-verified timestamps using OpenTimestamps</p>
+  </div>
+  
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" data-tab="stamp">✍️ Stamp</div>
+    <div class="tab" data-tab="history">📜 History</div>
+    <div class="tab" data-tab="verify">🔍 Verify</div>
+  </div>
+  
+  <!-- Stamp Tab -->
+  <div class="tab-content active" id="stamp-tab">
+    <div class="form-group">
+      <label>Content to Timestamp</label>
+      <textarea id="content-input" placeholder="Paste your text, article, or any content you want to timestamp..."></textarea>
+    </div>
+    
+    <button class="btn" id="stamp-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+      </svg>
+      Create Timestamp Proof
+    </button>
+    
+    <div id="stamp-result" style="display: none;">
+      <div class="hash-display" id="hash-display"></div>
+    </div>
+    
+    <div class="info-section" style="margin-top: 20px;">
+      <h4>How it works:</h4>
+      <ul>
+        <li>Your content is hashed locally (never sent anywhere)</li>
+        <li>The hash is submitted to OpenTimestamps calendars</li>
+        <li>After ~2-3 hours, it's anchored in the Bitcoin blockchain</li>
+        <li>Download the .ots file to prove when you created the content</li>
+      </ul>
+    </div>
+  </div>
+  
+  <!-- History Tab -->
+  <div class="tab-content" id="history-tab">
+    <div style="margin-bottom: 16px; display: flex; gap: 10px;">
+      <button class="btn btn-secondary btn-small" id="upgrade-btn">
+        🔄 Check for Upgrades
+      </button>
+    </div>
+    
+    <div class="stamps-list" id="stamps-list">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+        </svg>
+        <h3>No stamps yet</h3>
+        <p>Create your first timestamp proof using the Stamp tab</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Verify Tab -->
+  <div class="tab-content" id="verify-tab">
+    <div class="info-section">
+      <h4>Verify a Proof</h4>
+      <p>Upload an .ots file and the original content to verify the timestamp.</p>
+    </div>
+    
+    <div class="form-group">
+      <label>Original Content</label>
+      <textarea id="verify-content" placeholder="Paste the original text content..."></textarea>
+    </div>
+    
+    <div class="form-group">
+      <label>OTS Proof File</label>
+      <input type="file" id="verify-file" accept=".ots">
+    </div>
+    
+    <button class="btn" id="verify-btn">
+      🔍 Verify Proof
+    </button>
+    
+    <div id="verify-result"></div>
+    
+    <div class="info-section" style="margin-top: 20px;">
+      <h4>External Verification</h4>
+      <p>You can also verify .ots files at:</p>
+      <p><a href="https://opentimestamps.org" target="_blank" style="color: #667eea;">opentimestamps.org</a></p>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <div class="footer">
+    Powered by <a href="https://opentimestamps.org" target="_blank">OpenTimestamps</a> &amp; Bitcoin. Created by Chatzis Athanasios
+  </div>
+  
+  <script src="dist/popup.js"></script>
+</body>
+</html>

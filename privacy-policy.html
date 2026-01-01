@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Proof of Post Extension</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.7;
+            color: #333;
+            background: #f9f9f9;
+        }
+        h1 {
+            color: #1a1a2e;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #667eea;
+            margin-top: 35px;
+        }
+        .last-updated {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .highlight {
+            background: #e8f4e8;
+            padding: 15px 20px;
+            border-left: 4px solid #11998e;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        ul {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .contact {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Privacy Policy</h1>
+    <p class="last-updated">Last updated: January 2026</p>
+    
+    <div class="highlight">
+        <strong>Summary:</strong> Proof of Post does NOT collect, store, or transmit your personal data. All your content stays on your device. Only cryptographic hashes (irreversible fingerprints) are sent to timestamp servers.
+    </div>
+
+    <h2>1. What Data We Collect</h2>
+    <p><strong>We do NOT collect any personal data.</strong></p>
+    <p>The extension processes content locally on your device to create SHA-256 hashes. These hashes are one-way cryptographic fingerprints — they cannot be reversed to reveal your original content.</p>
+
+    <h2>2. What Data Is Transmitted</h2>
+    <p>When you create a timestamp, only the following is sent to OpenTimestamps calendar servers:</p>
+    <ul>
+        <li><strong>SHA-256 hash</strong> — a 64-character string that cannot reveal your content</li>
+    </ul>
+    <p>Example hash: <code>e3b0c44298fc1c149afbf4c8996fb924...</code></p>
+    <p>Your actual text, tweets, or content is <strong>NEVER</strong> transmitted to any server.</p>
+
+    <h2>3. What Data Is Stored Locally</h2>
+    <p>The following data is stored in your browser's local storage (on your device only):</p>
+    <ul>
+        <li>Your original content (for verification purposes)</li>
+        <li>SHA-256 hashes</li>
+        <li>Timestamp proof files (.ots)</li>
+        <li>Metadata (platform, URL, date)</li>
+    </ul>
+    <p>This data never leaves your device unless you manually export it.</p>
+
+    <h2>4. Third-Party Services</h2>
+    <p>The extension communicates with public OpenTimestamps calendar servers:</p>
+    <ul>
+        <li>alice.btc.calendar.opentimestamps.org</li>
+        <li>bob.btc.calendar.opentimestamps.org</li>
+        <li>finney.calendar.eternitywall.com</li>
+    </ul>
+    <p>These servers only receive cryptographic hashes. They cannot identify you or read your content.</p>
+
+    <h2>5. Twitter/X Integration</h2>
+    <p>The extension injects buttons on Twitter/X to allow one-click timestamping. It reads tweet content only when you click the Stamp or Witness button. This content is:</p>
+    <ul>
+        <li>Hashed locally on your device</li>
+        <li>Stored locally in your browser</li>
+        <li>Never sent to any server (only the hash is transmitted)</li>
+    </ul>
+
+    <h2>6. Cookies & Tracking</h2>
+    <p>This extension does NOT use:</p>
+    <ul>
+        <li>Cookies</li>
+        <li>Analytics</li>
+        <li>Tracking pixels</li>
+        <li>Any form of user tracking</li>
+    </ul>
+
+    <h2>7. Data Retention</h2>
+    <p>All data is stored locally in your browser. You can delete it anytime by:</p>
+    <ul>
+        <li>Deleting individual stamps in the extension</li>
+        <li>Clearing browser data</li>
+        <li>Uninstalling the extension</li>
+    </ul>
+
+    <h2>8. Children's Privacy</h2>
+    <p>This extension does not knowingly collect any data from children under 13.</p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>If we update this policy, we will post the new version here with an updated date.</p>
+
+    <div class="contact">
+        <h2>10. Contact</h2>
+        <p>For privacy questions or concerns, contact:</p>
+        <p><strong>Chatzis Athanasios</strong></p>
+        <p>Email: chatzis.ath@hotmail.com</p>
+    </div>
+
+</body>
+</html>
